@@ -233,7 +233,7 @@ footer .brand span{font-size:26px}
 .pd-price small{display:block;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .pd-price b{font-size:26px}
 .pd-price span{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
-.pd-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.pd-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.pd-act .btn svg{margin-right:6px}
 .pd-act .btn.alt{background:transparent;color:var(--fg);border-color:var(--soft)}
 .pd-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .pd-tags a{font-size:14px;font-weight:600;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid var(--soft);text-decoration:none}
@@ -834,7 +834,7 @@ section[id],div[id]{scroll-margin-top:84px}
   }
   function stkNow(q){return stkPrice($('stsz').value, $('stfin').value === 'lam', +$('stcut').value === 1, q, $('stink').value)}
   var SITE='https://graby.online/';
-  function refLine(x){return x.id ? '\nReferencia: ' + SITE + '#p-' + x.id : ''}
+  function refLine(x){return x.id ? '\nReferencia: ' + SITE + 'p/' + x.id + '/' : ''}
   function msg(){
     var x = PRODUCTS[+sel.value], q = Math.max(qn(), x.min || 0);
     if(x.stk){
@@ -980,7 +980,7 @@ section[id],div[id]{scroll-margin-top:84px}
   function drawProd(id){
     var x=ITEMS.filter(function(y){return y.i===id})[0];
     if(!x){location.hash='rubros';return false}
-    var msg='Hola Graby, quiero consultar por: '+x.t+'. ¿Me pasan precio por cantidad?';
+    var msg='Hola Graby, quiero consultar por: '+x.t+'. ¿Me pasan precio por cantidad?\nhttps://graby.online/p/'+x.i+'/';
     $("pdbox").innerHTML=
       '<a class="back" href="#rubros">&larr; Volver al catálogo</a>'+
       '<div class="pd-grid">'+
@@ -990,7 +990,7 @@ section[id],div[id]{scroll-margin-top:84px}
           '<h1 tabindex="-1" id="pd-h">'+esc(x.t)+'</h1>'+
           '<p class="lead">'+esc(x.d)+'</p>'+
           '<div class="pd-price"><small>Precio</small><b>'+esc(x.p)+'</b><span>Mandanos tu logo o idea y la cantidad. Te respondemos con precio y fecha en el día.</span></div>'+
-          '<div class="pd-act"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Consultar por WhatsApp</a><a class="btn alt" href="#rubros">Ver más productos</a></div>'+
+          '<div class="pd-act"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Consultar por WhatsApp</a><button class="btn alt" type="button" id="pd-share" data-id="'+x.i+'" data-t="'+esc(x.t)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg> <span>Compartir</span></button></div>'+
           '<div class="pd-tags">'+x.c.map(function(c){return '<a href="#rubros" data-cat="'+esc(c)+'">'+esc(c)+'</a>'}).join('')+'</div>'+
         '</div>'+
       '</div>'+
@@ -998,6 +998,12 @@ section[id],div[id]{scroll-margin-top:84px}
     document.title=x.t+' · '+BASE;
     return true;
   }
+  document.addEventListener('click',function(e){var b=e.target.closest('#pd-share');if(!b)return;
+    var url='https://graby.online/p/'+b.getAttribute('data-id')+'/',t=b.getAttribute('data-t'),lb=b.querySelector('span');
+    var done=function(m){lb.textContent=m;setTimeout(function(){lb.textContent='Compartir'},2200)};
+    if(navigator.share){navigator.share({title:t+' · Graby',text:t,url:url}).catch(function(){});return}
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){done('Enlace copiado')},function(){prompt('Copiá el enlace:',url)})}else{prompt('Copiá el enlace:',url)}
+  });
   $('q').addEventListener('input',function(){qs=this.value.trim();$('searchbox').classList.toggle('has',!!this.value);drawCat()});
   $('qx').addEventListener('click',function(){var q=$('q');q.value='';qs='';$('searchbox').classList.remove('has');drawCat();q.focus()});
   $('more').addEventListener('click',function(){var n=ITEMS.filter(match).length;if(lim>=n){lim=PAGE;drawCat(true);$('rubros').scrollIntoView({block:'start'})}else{lim+=PAGE;drawCat(true)}});
