@@ -537,7 +537,7 @@ section[id],div[id]{scroll-margin-top:84px}
           <tr><td>100 o más</td><td>20 %</td></tr>
           <tr><td>Llaveros de acrílico y destapador, 50 o más</td><td>30 %</td></tr>
           <tr><td>Llaveros: pedido mínimo</td><td>25 unidades</td></tr>
-          <tr><td>Promo egresados: vaso de litro de aluminio</td><td>5 por $30.000</td></tr>
+          <tr><td>Egresados: vaso de litro de aluminio (mínimo 5)</td><td>Desde $5.000 c/u</td></tr>
         </tbody>
       </table>
       <div class="kits">
@@ -692,7 +692,7 @@ section[id],div[id]{scroll-margin-top:84px}
 </div>
 <section class="wrap ev">
   <div class="ev-h">
-    <div><h2 class="display">Egresados</h2><p>Centros de mesa, vasos, pulseras de acceso y entradas, todo con el nombre de la promo y el año.</p><p><b>Promo:</b> vasos de litro de aluminio, <a href="#p-vaso_evento">5 por $30.000</a>.</p><p><b>Combinación sugerida:</b> centro de mesa + vasos de 750 ml + pulseras para el ingreso.</p></div>
+    <div><h2 class="display">Egresados</h2><p>Centros de mesa, vasos, pulseras de acceso y entradas, todo con el nombre de la promo y el año.</p><p><b>Promo:</b> vasos de litro de aluminio, <a href="#p-vaso_evento">desde $5.000 c/u</a>.</p><p><b>Combinación sugerida:</b> centro de mesa + vasos de 750 ml + pulseras para el ingreso.</p></div>
     <a class="btn" data-wa="Hola Graby, quiero consultar por productos para un egreso: centros de mesa, vasos y pulseras. Fecha: ... Cantidad: ..." href="#contacto">Consultar para egresados</a>
   </div>
   <div class="cat evgrid" data-ids="centro_mesa,vasos750,pulseras,ticket"></div>
@@ -805,10 +805,10 @@ section[id],div[id]{scroll-margin-top:84px}
     {n:'Llavero de acrílico espejado', p:1700, d50:30, min:25, id:'llavero_acrilico'},
     {n:'Llavero destapador', p:1900, d50:30, min:25},
     {n:'Mate copita grabado', p:9400, id:'mate_copita'},
-    {n:'Mate de acero grabado', p:9800, from:1, id:'mates_acero'},
+    {n:'Mate de acero grabado', p:9000, from:1, id:'mates_acero'},
     {n:'Mate camionero grabado', p:23900, id:'mate_camionero'},
-    {n:'Vaso de litro de aluminio (promo egresados)', p:6000, min:5, nod:1, id:'vaso_evento'},
-    {n:'Gorra trucker con DTF', p:6000, from:1, id:'gorras'}
+    {n:'Vaso de litro de aluminio (egresados)', p:5000, min:5, nod:1, id:'vaso_evento'},
+    {n:'Gorra trucker con DTF', p:5000, from:1, id:'gorras'}
   ];
   // Parámetros de tu planilla de costos (hoja Supuestos / Materiales). Si cambian, el precio de stickers se recalcula solo.
   var SYS = {gastos:.10, merma:.10, toner:800, opp:550, desgaste:60, laminado:300, recorteMin:6, horaRecorte:10000, redondeo:500, minHoja:3600,
@@ -871,7 +871,7 @@ section[id],div[id]{scroll-margin-top:84px}
         var u = d ? round(x.p*(1-d/100)) : x.p;
         $('unit').textContent = fmt(u);
         $('tot').textContent = fmt(u*q);
-        $('hint').textContent = x.nod ? 'Promo egresados: 5 vasos por $30.000 ($6.000 cada uno). Precio fijo, no suma otros descuentos.' : (x.from ? 'Precio desde: puede variar según el modelo y el grabado. ' : '') + (q < 10 ? 'El descuento por cantidad empieza en 10 unidades.' : (q < 100 && !(x.d50 && q >= 50) ? 'Con ' + (q < 50 ? 50 : 100) + ' unidades el descuento sube' + (x.d50 && q < 50 ? ' al ' + x.d50 + ' %.' : '.') : 'Ya estás en el mejor descuento.'));
+        $('hint').textContent = x.nod ? 'Egresados: desde $5.000 cada vaso, mínimo 5 unidades. El precio final depende del diseño.' : (x.from ? 'Precio desde: puede variar según el modelo y el grabado. ' : '') + (q < 10 ? 'El descuento por cantidad empieza en 10 unidades.' : (q < 100 && !(x.d50 && q >= 50) ? 'Con ' + (q < 50 ? 50 : 100) + ' unidades el descuento sube' + (x.d50 && q < 50 ? ' al ' + x.d50 + ' %.' : '.') : 'Ya estás en el mejor descuento.'));
       }
     }
     link();
@@ -889,13 +889,13 @@ section[id],div[id]{scroll-margin-top:84px}
   var CATS=['Todo','Regalos empresariales','Eventos','Comercios','Sellos','Imprenta','Textil','Placas y carteles','Regalos personales'];
   var ITEMS=[
    {i:'termo',c:['Regalos empresariales'],k:'Regalos · Termos',t:'Termo grabado con tu logo',d:'Termos de 1 L o 1,2 L, con logo, nombre o frase. Combina con mate y bombilla.',p:'Precio por cantidad'},
-   {i:'mates_acero',c:['Regalos empresariales','Eventos'],k:'Regalos · Mates',t:'Mate de acero grabado',d:'Acero inoxidable en blanco o negro. Ideal para souvenirs y regalos de empresa.',p:'Desde $9.800',cut:1},
+   {i:'mates_acero',c:['Regalos empresariales','Eventos'],k:'Regalos · Mates',t:'Mate de acero grabado',d:'Acero inoxidable en blanco o negro. Ideal para souvenirs y regalos de empresa.',p:'Desde $9.000',cut:1},
    {i:'mate_camionero',c:['Regalos empresariales'],k:'Regalos · Mates',t:'Mate camionero de calabaza',d:'Grabado láser con tu logo o nombre. El favorito para fin de año.',p:'Precio por cantidad',cut:1},
    {i:'mate_imperial',c:['Regalos empresariales'],k:'Regalos · Mates',t:'Mate imperial de calabaza',d:'Grabado láser con tu logo o nombre, para regalos de empresa.',p:'$37.000',cut:1},
-   {i:'vaso_chopp',c:['Regalos empresariales','Eventos'],k:'Vasos térmicos',t:'Vaso térmico cervecero',d:'Acero inoxidable de 500 ml o 1 L, con tapa destapador y tu logo grabado.',p:'Desde $14.000',cut:1},
+   {i:'vaso_chopp',c:['Regalos empresariales','Eventos'],k:'Vasos térmicos',t:'Vaso térmico cervecero',d:'Acero inoxidable de 500 ml o 1 L, con tapa destapador y tu logo grabado.',p:'Desde $12.000',cut:1},
    {i:'llavero3d',c:['Regalos empresariales','Eventos'],k:'Impresión 3D',t:'Llavero soporte de celular',d:'Plegable, sostiene el celular y lleva tu logo impreso en 3D.',p:'Precio por cantidad'},
    {i:'bolsas',c:['Regalos empresariales','Textil','Comercios'],k:'Textil · Bolsas',t:'Bolsas de friselina sublimadas',d:'Livianas, reutilizables y con tu diseño a todo color.',p:'Precio por cantidad'},
-   {i:'vaso_evento',c:['Eventos','Regalos empresariales'],k:'Eventos · Egresados',t:'Vaso de litro de aluminio para egresados',d:'Promo egresados: 5 vasos por $30.000. De aluminio, de 1 litro, no se rompe en la fiesta. Con el nombre de la promo, el escudo o el año. Ideal para fernet.',p:'Promo: 5 por $30.000'},
+   {i:'vaso_evento',c:['Eventos','Regalos empresariales'],k:'Eventos · Egresados',t:'Vaso de litro de aluminio para egresados',d:'Desde $5.000 cada vaso, mínimo 5 unidades. De aluminio, de 1 litro, no se rompe en la fiesta. Con el nombre de la promo, el escudo o el año. Ideal para fernet.',p:'Desde $5.000 c/u · mínimo 5'},
    {i:'trofeo',c:['Eventos'],k:'Eventos · Trofeos',t:'Trofeos de acrílico y MDF',d:'25 cm de alto, con nombre, evento y año grabados.',p:'Desde $15.000'},
    {i:'qr_cartas',c:['Comercios'],k:'Carteles · QR',t:'QR para cartas',d:'Acrílico dorado, plateado o negro, con el diseño de tu marca.',p:'Precio por cantidad'},
    {i:'qr_google',c:['Comercios'],k:'Carteles · QR',t:'QR para reseñas de Google',d:'Acrílico transparente de 4 mm, en 10x15 o 15x20 cm.',p:'Precio por cantidad'},
@@ -926,7 +926,7 @@ section[id],div[id]{scroll-margin-top:84px}
    {i:'recetarios',c:['Imprenta','Comercios'],k:'Imprenta',t:'Recetarios y talonarios',d:'Con tu logo y tus datos, en el tamaño que uses.',p:'Precio por cantidad',cut:1},
    {i:'anotadores',c:['Imprenta','Regalos empresariales'],k:'Imprenta',t:'Anotadores anillados',d:'Con la tapa impresa con tu marca. Para eventos y regalos de empresa.',p:'Precio por cantidad'},
    {i:'remeras',c:['Textil'],k:'Textil · Remeras',t:'Remeras con tu diseño',d:'Oversize, clásico o boxy fit, en DTF o sublimación. También chombas para tu equipo.',p:'Desde $17.500',cut:1},
-   {i:'gorras',c:['Textil','Regalos empresariales'],k:'Textil · Gorras',t:'Gorra trucker con DTF',d:'Tu logo estampado en DTF, a todo color. 11 colores de gorra, consultá stock.',p:'Desde $6.000',cut:1},
+   {i:'gorras',c:['Textil','Regalos empresariales'],k:'Textil · Gorras',t:'Gorra trucker con DTF',d:'Tu logo estampado en DTF, a todo color. 11 colores de gorra, consultá stock.',p:'Desde $5.000',cut:1},
    {i:'tambor',c:['Regalos personales'],k:'Impresión 3D · Deco',t:'Portalatas tambor 3D',d:'Impreso en el color que elijas, con detalles en un segundo color y tu nombre o logo.',p:'Consultá precio'}
 ,
    {i:'centro_mesa',c:['Eventos'],k:'Eventos · Egresados',t:'Centro de mesa para egresados',d:'Acrílico espejado dorado, plateado o negro, con nombre y año cortados a láser. Con base.',p:'Precio por cantidad',cut:1},
@@ -1041,8 +1041,8 @@ section[id],div[id]{scroll-margin-top:84px}
 </script>
 <script>
 (function(){
-  var BOX=[['sellos_auto','Sellos automáticos','Desde $18.000'],['gorras','Gorra trucker','Desde $6.000'],['mates_acero','Mate de acero','Desde $9.800'],['trofeo','Trofeos','Desde $15.000'],['vaso_chopp','Vaso cervecero','Desde $14.000'],['mate_imperial','Mate imperial','$37.000']];
-  var GAL=[['mates_acero','Mate de acero','Desde $9.800'],['mate_copita','Mate copita','$9.400'],['mate_camionero','Mate camionero','$23.900'],['jarro_chopp','Jarro chopp','Por cantidad'],['vaso_evento','Vaso de litro egresados','5 por $30.000'],['gorras','Gorra trucker con DTF','Desde $6.000'],['trofeo','Trofeos','Desde $15.000'],['llavero_acrilico','Llavero de acrílico','$1.700'],['stickers','Stickers','100 desde $9.500'],['sello_manual','Sellos','A medida'],['centro_mesa','Centro de mesa','Por cantidad'],['placa_recuerdo','Placas','Consultá precio'],['corporeo','Carteles con luz','A medida']];
+  var BOX=[['sellos_auto','Sellos automáticos','Desde $18.000'],['gorras','Gorra trucker','Desde $5.000'],['mates_acero','Mate de acero','Desde $9.000'],['trofeo','Trofeos','Desde $15.000'],['vaso_chopp','Vaso cervecero','Desde $12.000'],['mate_imperial','Mate imperial','$37.000']];
+  var GAL=[['mates_acero','Mate de acero','Desde $9.000'],['mate_copita','Mate copita','$9.400'],['mate_camionero','Mate camionero','$23.900'],['jarro_chopp','Jarro chopp','Por cantidad'],['vaso_evento','Vaso de litro egresados','Desde $5.000'],['gorras','Gorra trucker con DTF','Desde $6.000'],['trofeo','Trofeos','Desde $15.000'],['llavero_acrilico','Llavero de acrílico','$1.700'],['stickers','Stickers','100 desde $9.500'],['sello_manual','Sellos','A medida'],['centro_mesa','Centro de mesa','Por cantidad'],['placa_recuerdo','Placas','Consultá precio'],['corporeo','Carteles con luz','A medida']];
   var track=document.getElementById('xtrack');
   track.innerHTML=GAL.map(function(g){return '<a class="x-card" href="#p-'+g[0]+'"><img src="img/'+g[0]+'.jpg" alt="'+g[1]+'" loading="lazy"><div><b>'+g[1]+'</b><span>'+g[2]+'</span></div></a>'}).join('');
   var sec=document.getElementById('caja'),items=document.getElementById('xitems'),bBack=document.getElementById('bBack'),bFront=document.getElementById('bFront'),bLid=document.getElementById('bLid'),head=document.getElementById('xhead'),cue=document.getElementById('xcue'),lead=document.getElementById('xlead');
